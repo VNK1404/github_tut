@@ -15,6 +15,15 @@ OPERATIONS = {
     "6": ("Percent", lambda x, y: x * y / 100),
 }
 
+SYMBOLS = {
+    "1": "+",
+    "2": "-",
+    "3": "*",
+    "4": "/",
+    "5": "^",
+    "6": "%",
+}
+
 
 def get_number(prompt):
     while True:
@@ -54,7 +63,9 @@ def main():
             print("Error: Division by zero is not allowed.")
             continue
 
-        print(f"{name}: {x} {'+' if choice == '1' else '-' if choice == '2' else '*' if choice == '3' else '/' if choice == '4' else '^' if choice == '5' else '%'} {y} = {result}")
+        symbol = SYMBOLS[choice]
+
+        print(f"{name}: {x} {symbol} {y} = {result}")
 
 
 if __name__ == '__main__':
