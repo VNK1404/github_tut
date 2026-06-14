@@ -25,17 +25,19 @@ class Bird(Animal):
     def move(self):
         return "Flying in the sky"
 
-# Usage
-if __name__ == "__main__":
-    dog = Dog()
-    bird = Bird()
-    
-    print(dog.speak())  # Output: Woof!
-    print(dog.move())   # Output: Running on four legs
-    
-    print(bird.speak()) # Output: Chirp!
-    print(bird.move())  # Output: Flying in the sky
+class Cat(Animal):
+    def speak(self):
+        return "Meow!"
 
+    def move(self):
+        return "Sneaking quietly"
+
+
+def demo_animals():
+    animals = [Dog(), Bird(), Cat()]
+    for animal in animals:
+        print(animal.speak())
+        print(animal.move())
 
 # add 1 more example of interface and implementation    
 class Shape(ABC):
@@ -58,8 +60,13 @@ class Rectangle(Shape):
     def perimeter(self):
         return 2 * (self.width + self.height)
 
-# Usage
-if __name__ == "__main__":
+
+def demo_shapes():
     rect = Rectangle(5, 3)
-    print(f"Area: {rect.area()}")        # Output: Area: 15
-    print(f"Perimeter: {rect.perimeter()}")  # Output: Perimeter: 16
+    print(f"Area: {rect.area()}")
+    print(f"Perimeter: {rect.perimeter()}")
+
+
+if __name__ == "__main__":
+    demo_animals()
+    demo_shapes()
